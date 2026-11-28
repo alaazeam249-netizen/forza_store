@@ -1,2 +1,2 @@
-window.FORZA_SUPABASE_URL = "رابط مشروعك";
-window.FORZA_SUPABASE_ANON_KEY = "المفتاح العام";
+window.FORZA_SUPABASE_URL = "qwloajqiiqelsazcnrdb";
+window.FORZA_SUPABASE_ANON_KEY = "https://qwloajqiiqelsazcnrdb.supabase.co/rest/v1/";
