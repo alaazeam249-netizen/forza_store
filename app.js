@@ -12,7 +12,56 @@ function openAdmin(){document.getElementById('adminModal').style.display='block'
 async function checkAdmin(){if(!db)return;const {data}=await db.auth.getSession();const logged=!!data.session;document.getElementById('adminLogin').style.display=logged?'none':'block';document.getElementById('adminPanel').style.display=logged?'block':'none';if(logged)loadAdminProducts();}
 async function adminLogin(){if(!db){alert('أكمل إعداد Supabase أولاً.');return;}const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPassword').value;const {error}=await db.auth.signInWithPassword({email,password});if(error){alert('تعذر تسجيل الدخول. تأكد من الحساب وكلمة المرور.');return;}checkAdmin();}
 async function adminLogout(){await db.auth.signOut();checkAdmin();}
-async function loadAdminProducts(){const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error){alert('تعذر جلب المنتجات. تحقق من صلاحيات الإدارة.');return;}products=data||[];render();renderAdmin();}
+async function loadOrders() {
+  if (!db) return;
+
+  const { data, error } = await db
+    .from('orders')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(50);
+
+  if (error) {
+    document.getElementById('adminOrders').textContent =
+      'تعذر عرض الطلبات.';
+    return;
+  }
+
+  const orders = await Promise.all((data || []).map(async o => {
+    let receiptUrl = '';
+
+    if (o.receipt_path) {
+      const { data: file } = await db.storage
+        .from('transfer-receipts')
+        .createSignedUrl(o.receipt_path, 3600);
+
+      receiptUrl = file?.signedUrl || '';
+    }
+
+    return { ...o, receiptUrl };
+  }));
+
+  document.getElementById('adminOrders').innerHTML =
+    orders.map(o => `
+      <div class="admin-item">
+        <div class="admin-item-info">
+          <b>${escapeHtml(o.customer_name)}</b><br>
+          ${escapeHtml(o.phone)} · ${money(o.total)}<br>
+          ${escapeHtml(o.address)}<br>
+          <small>${escapeHtml(o.status)}</small><br>
+          ${
+            o.receiptUrl
+              ? `<a href="${escapeHtml(o.receiptUrl)}" target="_blank" rel="noopener">مشاهدة إيصال التحويل</a>`
+              : 'لا يوجد إيصال مرفق'
+          }
+        </div>
+        <button class="secondary"
+          onclick="setOrderStatus('${o.id}','confirmed')">تأكيد</button>
+        <button class="danger"
+          onclick="setOrderStatus('${o.id}','cancelled')">إلغاء</button>
+      </div>
+    `).join('') || 'لا توجد طلبات بعد.';
+}
 function renderAdmin(){document.getElementById('adminProducts').innerHTML=products.map(p=>`<div class="admin-item"><div class="admin-thumb">${p.image_url?`<img src="${escapeHtml(p.image_url)}" style="width:58px;height:58px;object-fit:cover">`:'FORZA'}</div><div class="admin-item-info"><b>${escapeHtml(p.name)}</b><br>${money(p.price)}</div><div class="admin-item-actions"><button class="secondary" onclick="editProduct('${p.id}')">تعديل</button><button class="danger" onclick="deleteProduct('${p.id}')">حذف</button></div></div>`).join('')||'<p class="small">لا توجد منتجات.</p>';}
 function resetProductForm(){const f=document.getElementById('productForm');f.reset();f.elements.id.value='';pendingImageUrl='';document.getElementById('imagePreview').textContent='لم يتم اختيار صورة جديدة';document.getElementById('saveProductBtn').textContent='حفظ المنتج';}
 function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;const f=document.getElementById('productForm');f.elements.id.value=p.id;f.elements.name.value=p.name;f.elements.price.value=p.price;f.elements.kind.value=p.kind||'';f.elements.colors.value=p.colors||'';f.elements.sizes.value=p.sizes||'';pendingImageUrl=p.image_url||'';document.getElementById('imagePreview').textContent=p.image_url?'الصورة الحالية محفوظة':'لم يتم اختيار صورة';document.getElementById('saveProductBtn').textContent='حفظ التعديل';}
