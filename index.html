@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>FORZA | متجر الملابس الرجالية</title>
+<style>
+:root{--beige:#d8c3a5;--cream:#f6f0e7;--ink:#171613;--muted:#746d63;--line:#e7ded1}
+*{box-sizing:border-box}body{margin:0;background:#fbf9f5;color:var(--ink);font-family:'Cairo','Noto Sans Arabic',Tahoma,Arial,sans-serif}
+header{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Arial',sans-serif;font-weight:800;font-size:31px;letter-spacing:6px;direction:ltr}
+nav{display:flex;gap:18px;align-items:center}nav a{color:var(--ink);text-decoration:none;font-size:14px}
+button{border:0;background:var(--ink);color:white;padding:12px 18px;border-radius:3px;cursor:pointer;font:600 14px 'Cairo',Tahoma,sans-serif}
+button.secondary{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.hero{background:linear-gradient(90deg,rgba(20,18,15,.72),rgba(20,18,15,.12)),linear-gradient(135deg,#bba487,#e8ddce);min-height:390px;display:flex;align-items:center;color:white}
+.hero-inner{max-width:1120px;width:100%;margin:auto;padding:55px 24px}
+.kicker{letter-spacing:3px;font: bold 12px Arial;direction:ltr}
+.hero h1{font:700 clamp(48px,8vw,86px)/.95 Georgia,'Times New Roman',serif;letter-spacing:9px;margin:18px 0;direction:ltr;text-align:right}
+.hero p{max-width:420px;line-height:1.9;color:#f5eee5}
+.wrap{max-width:1120px;margin: auto;padding:46px 22px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
+h2{font-family:'Cairo',Tahoma,sans-serif;font-size:27px;font-weight:800;letter-spacing:-.4px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border:1px solid var(--line);padding:12px}
+.product-img{height:230px;background:linear-gradient(145deg,#e8dfd2,#c8b69e);display:flex;align-items:center;justify-content:center;color:#4d4438;font:900 34px Arial;letter-spacing:3px;direction:ltr}
+.product-img{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:5px}\n.product-img.dark{background:linear-gradient(145deg,#4b4842,#191816);color:#e8ddce}
+.card h3{font-size:16px;margin:14px 0 7px}.price{font-weight:bold;direction:rtl}.meta{font-size:12px;color:var(--muted);margin:7px 0 12px}
+.card button{width:100%}
+.about{background:var(--cream);display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.about-mark{background:var(--beige);min-height:210px;display:flex;align-items:center;justify-content:center;font:900 58px Arial;letter-spacing:7px;direction:ltr}
+footer{background:var(--ink);color:#eee5d9;padding:28px 22px;text-align:center;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;overflow:auto;padding:20px}
+.panel{background:#fbf9f5;max-width:560px;margin:30px auto;padding:24px;position:relative}
+.close{float:left;background:transparent;color:var(--ink);font-size:24px;padding:0}
+label{display:block;font-size:13px;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);background:white;font:500 14px 'Cairo',Tahoma,sans-serif;border-radius:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cartline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+.note{background:#f0e7da;padding:12px;font-size:13px;line-height:1.8;margin:14px 0}
+.small{font-size:12px;color:var(--muted);line-height:1.8}
+@media(max-width:700px){nav a{display:none}.products{grid-template-columns:1fr 1fr}.product-img{height:175px}.about{grid-template-columns:1fr}.hero{min-height:330px}}
+@media(max-width:430px){.products{grid-template-columns:1fr}.product-img{height:220px}.row{grid-template-columns:1fr}}
+
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-list{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.admin-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.admin-thumb{width:58px;height:58px;object-fit:cover;background:var(--cream)}
+.admin-item-info{flex:1;min-width:0;font-size:13px}
+.admin-item-actions{display:flex;gap:6px}
+.admin-item-actions button{padding:8px 10px;font-size:12px}
+button.danger{background:#8b302b}
+.admin-note{background:#f0e7da;padding:12px;font-size:12px;line-height:1.8;margin:12px 0}
+@media(max-width:520px){.admin-grid{grid-template-columns:1fr}.admin-item{align-items:flex-start}.admin-item-actions{flex-direction:column}}
+
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">FORZA</div><nav><a href="#shop">المنتجات</a><a href="#about">عن FORZA</a><a href="#contact">التواصل</a></nav><div style="display:flex;gap:8px"><button class="secondary" onclick="openAdmin()">إدارة المتجر</button><button onclick="openCart()">السلة (<span id="count">0</span>)</button></div></div></header>
+<section class="hero"><div class="hero-inner"><div class="kicker">MEN'S WEAR · SUDAN</div><h1>FORZA</h1><p>ستايلك. هويتك. قوتك. اكتشف الملابس الرجالية المصممة لتجمع بين الراحة والأناقة.</p><a href="#shop"><button class="secondary">تسوّق المجموعة</button></a></div></section>
+<main>
+<section class="wrap" id="shop"><div class="section-head"><div><h2>المجموعة الأولى</h2><div class="sub">FORZA — First Collection</div></div><div class="sub">ملابس رجالية</div></div>
+<div class="products" id="products"></div></section>
+<section class="wrap about" id="about"><div><div class="kicker">OUR IDENTITY</div><h2>أكثر من مجرد ملابس</h2><p class="sub" style="line-height:2">FORZA علامة ملابس رجالية بهوية بسيطة وعصرية. نؤمن أن الأناقة تبدأ من التفاصيل، وأن القطعة الجيدة تجمع بين التصميم والراحة والجودة.</p></div><div class="about-mark">FORZA</div></section>
+<section class="wrap" id="contact"><h2>تواصل معنا</h2><p class="sub">للاستفسارات والطلبات: سيتم إضافة وسيلة التواصل الرسمية قبل إطلاق المتجر.</p></section>
+</main>
+<footer>© FORZA — Men's Wear · Sudan</footer>
+
+<div class="modal" id="adminModal"><div class="panel">
+<button class="close" onclick="closeModal('adminModal')">×</button>
+<h2>لوحة إدارة FORZA</h2>
+<div id="adminLogin">
+<p class="small">سجّل الدخول بحساب الإدارة.</p>
+<label>البريد الإلكتروني</label><input id="adminEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني">
+<label>كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+<button style="width:100%;margin-top:14px" onclick="adminLogin()">تسجيل الدخول</button>
+</div>
+<div id="adminPanel" style="display:none">
+<p class="small">إدارة المنتجات والطلبات. لا تشارك بيانات الدخول مع أي شخص.</p>
+<button class="secondary" onclick="adminLogout()">تسجيل الخروج</button>
+<form id="productForm">
+<input type="hidden" name="id">
+<label>اسم المنتج</label><input required name="name" placeholder="مثال: FORZA Essential Tee">
+<div class="admin-grid"><div><label>السعر بالجنيه السوداني</label><input required name="price" type="number" min="1" placeholder="30000"></div><div><label>نوع المنتج</label><input name="kind" placeholder="تيشيرت"></div></div>
+<div class="admin-grid"><div><label>الألوان المتوفرة</label><input name="colors" placeholder="أسود، بيج، أبيض"></div><div><label>المقاسات</label><input name="sizes" placeholder="S, M, L, XL"></div></div>
+<label>صورة المنتج</label><input name="image" type="file" accept="image/*"><div id="imagePreview" class="small">لم يتم اختيار صورة جديدة</div>
+<div style="display:flex;gap:8px;margin-top:14px"><button type="submit" id="saveProductBtn">حفظ المنتج</button><button type="button" class="secondary" onclick="resetProductForm()">تفريغ الحقول</button></div>
+</form>
+<div class="admin-list"><b>المنتجات الحالية</b><div id="adminProducts"></div></div>
+<div class="admin-list"><b>الطلبات الواردة</b><div id="adminOrders" class="small">اضغط تحديث الطلبات.</div><button class="secondary" onclick="loadOrders()">تحديث الطلبات</button></div>
+</div>
+<div class="admin-note">قاعدة البيانات والصور تُحفظ على Supabase. لا تضع هنا كلمة مرور بنكك أو رمز OTP. راجع الإيصالات يدوياً عبر القنوات الرسمية.</div>
+</div></div>
+<div class="modal" id="cartModal"><div class="panel"><button class="close" onclick="closeModal('cartModal')">×</button><h2>سلة المشتريات</h2><div id="cartItems"></div><div class="cartline"><b>الإجمالي</b><b id="total">0 ج.س</b></div><button style="width:100%;margin-top:16px" onclick="checkout()">إكمال الطلب</button><p class="small">الأسعار المعروضة تجريبية حالياً، وسيتم تحديثها قبل الإطلاق.</p></div></div>
+<div class="modal" id="checkoutModal"><div class="panel"><button class="close" onclick="closeModal('checkoutModal')">×</button><h2>إتمام الطلب</h2><form id="orderForm">
+<div class="row"><div><label>الاسم</label><input required name="name" placeholder="اسمك الكامل"></div><div><label>رقم الهاتف</label><input required name="phone" type="tel" placeholder="09xxxxxxxx"></div></div>
+<label>عنوان التوصيل والمدينة</label><textarea required name="address" rows="2" placeholder="المدينة، الحي، أقرب علامة"></textarea>
+<label>طريقة الدفع</label><select name="payment"><option>تحويل عبر بنكك (Bankak)</option></select>
+<div class="note"><b>بيانات التحويل عبر بنكك</b><br>سيتم إضافة اسم صاحب الحساب ورقم الحساب هنا بعد تأكيد بيانات الدفع. لا تحوّل أي مبلغ قبل ظهور بيانات الحساب الرسمية والتأكد منها.</div>
+<p class="small">بعد إرسال الطلب، سيتم التواصل معك لتأكيد تفاصيل الدفع. لا تحوّل قبل استلام بيانات الدفع الرسمية والتأكد منها.</p>
+<button type="submit" style="width:100%">إرسال الطلب التجريبي</button>
+</form><div id="done" class="note" style="display:none"></div></div></div>
+<script>
+/* APP SCRIPT MOVED TO app.js */
+/*const defaultProducts=[
+{id:1,name:"FORZA Essential Tee",price:30000,kind:"تيشيرت أساسي",colors:"أسود، بيج، أبيض",sizes:"S, M, L, XL",image:"",img:""},
+{id:2,name:"FORZA Classic Polo",price:42000,kind:"قميص بولو",colors:"أسود، بيج",sizes:"M, L, XL, XXL",image:"",img:"dark"},
+{id:3,name:"FORZA Street Tee",price:35000,kind:"تيشيرت ستريت وير",colors:"أسود، أبيض",sizes:"S, M, L, XL",image:"",img:""}
+];
+let products=loadProducts(),cart=[],pendingImage="";
+function loadProducts(){try{const saved=localStorage.getItem('forza_products_v1');return saved?JSON.parse(saved):defaultProducts.map(x=>({...x}));}catch(e){return defaultProducts.map(x=>({...x}));}}
+function saveProducts(){try{localStorage.setItem('forza_products_v1',JSON.stringify(products));return true;}catch(e){alert('مساحة التخزين امتلأت. جرّب صورة أصغر.');return false;}}
+const money=n=>new Intl.NumberFormat('en-US').format(n)+" ج.س";
+function render(){document.getElementById('products').innerHTML=products.map(p=>`<article class="card"><div class="product-img ${p.img||''}">${p.image?`<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover">`:'FORZA'}</div><h3>${p.name}</h3><div class="meta">${p.kind||'ملابس رجالية'} · ${p.colors||'الألوان حسب المتوفر'} · ${p.sizes||'المقاسات حسب المتوفر'}</div><div class="price">${money(Number(p.price))}</div><button style="margin-top:12px" onclick="add(${p.id})">أضف للسلة</button></article>`).join('');document.getElementById('count').textContent=cart.reduce((a,b)=>a+b.qty,0)}
+function add(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});render();alert('تمت إضافة المنتج للسلة');}
+function openCart(){document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return p?`<div class="cartline"><span>${p.name} × ${x.qty}</span><b>${money(p.price*x.qty)}</b></div>`:''}).join(''):'السلة فارغة';document.getElementById('total').textContent=money(cart.reduce((s,x)=>s+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0));document.getElementById('cartModal').style.display='block'}
+function openAdmin(){document.getElementById('adminModal').style.display='block';renderAdmin();}
+function renderAdmin(){document.getElementById('adminProducts').innerHTML=products.map(p=>`<div class="admin-item"><div class="admin-thumb">${p.image?`<img src="${p.image}" style="width:58px;height:58px;object-fit:cover">`:'FORZA'}</div><div class="admin-item-info"><b>${p.name}</b><br>${money(Number(p.price))}</div><div class="admin-item-actions"><button class="secondary" onclick="editProduct(${p.id})">تعديل</button><button class="danger" onclick="deleteProduct(${p.id})">حذف</button></div></div>`).join('')||'<p class="small">لا توجد منتجات حالياً.</p>';}
+function resetProductForm(){const f=document.getElementById('productForm');f.reset();f.elements.id.value='';pendingImage='';document.getElementById('imagePreview').textContent='لم يتم اختيار صورة جديدة';document.getElementById('saveProductBtn').textContent='حفظ المنتج';}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;const f=document.getElementById('productForm');f.elements.id.value=p.id;f.elements.name.value=p.name;f.elements.price.value=p.price;f.elements.kind.value=p.kind||'';f.elements.colors.value=p.colors||'';f.elements.sizes.value=p.sizes||'';pendingImage=p.image||'';document.getElementById('imagePreview').innerHTML=p.image?'<img src="'+p.image+'" style="max-width:120px;max-height:100px;object-fit:contain">':'الصورة الحالية غير محددة';document.getElementById('saveProductBtn').textContent='حفظ التعديل';}
+function deleteProduct(id){if(!confirm('متأكد من حذف المنتج؟'))return;products=products.filter(x=>x.id!==id);cart=cart.filter(x=>x.id!==id);saveProducts();render();renderAdmin();}
+document.getElementById('productForm').addEventListener('change',e=>{if(e.target.name==='image'&&e.target.files&&e.target.files[0]){const file=e.target.files[0];if(file.size>1200000){alert('اختار صورة أقل من 1.2 ميغابايت لتجنب امتلاء التخزين.');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{pendingImage=reader.result;document.getElementById('imagePreview').innerHTML='<img src="'+pendingImage+'" style="max-width:120px;max-height:100px;object-fit:contain">';};reader.readAsDataURL(file);}});
+document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,id=f.elements.id.value?Number(f.elements.id.value):Date.now();const old=products.find(x=>x.id===id);const item={id,name:f.elements.name.value.trim(),price:Number(f.elements.price.value),kind:f.elements.kind.value.trim(),colors:f.elements.colors.value.trim(),sizes:f.elements.sizes.value.trim(),image:pendingImage||(old?.image||''),img:''};if(old)products=products.map(x=>x.id===id?item:x);else products.unshift(item);if(saveProducts()){render();renderAdmin();resetProductForm();alert('تم حفظ المنتج في هذا المتصفح.');}});
+function closeModal(id){document.getElementById(id).style.display='none'}
+function checkout(){if(!cart.length){alert('السلة فارغة');return}closeModal('cartModal');document.getElementById('checkoutModal').style.display='block'}
+document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('done').style.display='block';document.getElementById('done').textContent='هذه نسخة تجريبية: لم يتم إرسال الطلب إلى خادم أو حفظ بياناته. قبل الإطلاق نربط النموذج بلوحة إدارة آمنة ونضيف بيانات بنكك بعد التحقق.';});
+render();
+*/
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
