@@ -21,7 +21,88 @@ document.getElementById('productForm').addEventListener('change',async e=>{if(e.
 document.getElementById('productForm').addEventListener('submit',async e=>{e.preventDefault();if(!db){alert('أكمل إعداد Supabase أولاً.');return;}const f=e.target,id=f.elements.id.value;const item={name:f.elements.name.value.trim(),price:Number(f.elements.price.value),kind:f.elements.kind.value.trim(),colors:f.elements.colors.value.trim(),sizes:f.elements.sizes.value.trim(),image_url:pendingImageUrl||null,active:true};let result=id?await db.from('products').update(item).eq('id',id):await db.from('products').insert(item);if(result.error){alert('لم يتم حفظ المنتج. تأكد أنك مسجل كمدير وأن قاعدة البيانات مضبوطة.');return;}resetProductForm();await loadAdminProducts();alert('تم حفظ المنتج في قاعدة البيانات.');});
 function closeModal(id){document.getElementById(id).style.display='none';}
 function checkout(){if(!cart.length){alert('السلة فارغة');return;}closeModal('cartModal');document.getElementById('checkoutModal').style.display='block';}
-document.getElementById('orderForm').addEventListener('submit',async e=>{e.preventDefault();if(!db){alert('المتجر لم يُربط بقاعدة البيانات بعد.');return;}const f=e.target;const orderItems=cart.map(x=>{const p=products.find(y=>y.id===x.id);return p?{product_id:p.id,name:p.name,price:Number(p.price),quantity:x.qty}:null;}).filter(Boolean);if(!orderItems.length){alert('السلة فارغة.');return;}const payload={customer_name:f.elements.name.value.trim(),phone:f.elements.phone.value.trim(),address:f.elements.address.value.trim(),payment_method:f.elements.payment.value,items:orderItems,total:orderItems.reduce((s,x)=>s+x.price*x.quantity,0),status:'new'};const {error}=await db.from('orders').insert(payload);if(error){alert('تعذر إرسال الطلب. حاول مرة أخرى لاحقاً.');return;}document.getElementById('done').style.display='block';document.getElementById('done').textContent='تم استلام طلبك بنجاح. سنتواصل معك لتأكيد التفاصيل والدفع.';cart=[];render();f.reset();});
+document.getElementById('orderForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  if (!db) {
+    alert('المتجر غير مربوط بقاعدة البيانات.');
+    return;
+  }
+
+  const f = e.target;
+  const file = f.elements.receipt.files[0];
+
+  if (!file) {
+    alert('ارفع صورة إيصال التحويل أولاً.');
+    return;
+  }
+
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    alert('ارفع صورة بصيغة JPG أو PNG أو WEBP.');
+    return;
+  }
+
+  if (file.size > 4 * 1024 * 1024) {
+    alert('حجم الصورة يجب أن يكون أقل من 4 ميغابايت.');
+    return;
+  }
+
+  const orderItems = cart.map(x => {
+    const p = products.find(y => y.id === x.id);
+    return p ? {
+      product_id: p.id,
+      name: p.name,
+      price: Number(p.price),
+      quantity: x.qty
+    } : null;
+  }).filter(Boolean);
+
+  if (!orderItems.length) {
+    alert('السلة فارغة.');
+    return;
+  }
+
+  const path = `${crypto.randomUUID()}.${file.type.split('/')[1]}`;
+
+  const { error: uploadError } = await db.storage
+    .from('transfer-receipts')
+    .upload(path, file, {
+      upsert: false,
+      contentType: file.type
+    });
+
+  if (uploadError) {
+    alert('تعذر رفع صورة الإيصال. حاول مرة أخرى.');
+    return;
+  }
+
+  const payload = {
+    customer_name: f.elements.name.value.trim(),
+    phone: f.elements.phone.value.trim(),
+    address: f.elements.address.value.trim(),
+    payment_method: f.elements.payment.value,
+    items: orderItems,
+    total: orderItems.reduce((s, x) => s + x.price * x.quantity, 0),
+    status: 'new',
+    receipt_path: path
+  };
+
+  const { error } = await db.from('orders').insert(payload);
+
+  if (error) {
+    await db.storage.from('transfer-receipts').remove([path]);
+    alert('تعذر إرسال الطلب. حاول مرة أخرى.');
+    return;
+  }
+
+  document.getElementById('done').style.display = 'block';
+  document.getElementById('done').textContent =
+    'تم استلام طلبك وصورة الإيصال بنجاح.';
+
+  cart = [];
+  render();
+  f.reset();
+});
 async function loadOrders(){if(!db)return;const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false}).limit(50);if(error){document.getElementById('adminOrders').textContent='تعذر عرض الطلبات. تأكد من صلاحيات المدير.';return;}document.getElementById('adminOrders').innerHTML=(data||[]).map(o=>`<div class="admin-item"><div class="admin-item-info"><b>${escapeHtml(o.customer_name)}</b><br>${escapeHtml(o.phone)} · ${money(o.total)}<br><span>${escapeHtml(o.address)}</span><br><small>${escapeHtml(o.status)}</small></div><button class="secondary" onclick="setOrderStatus('${o.id}','confirmed')">تأكيد</button><button class="danger" onclick="setOrderStatus('${o.id}','cancelled')">إلغاء</button></div>`).join('')||'لا توجد طلبات بعد.';}
 async function setOrderStatus(id,status){const {error}=await db.from('orders').update({status}).eq('id',id);if(error){alert('تعذر تحديث حالة الطلب.');return;}loadOrders();}
 if(db){db.auth.onAuthStateChange(()=>checkAdmin());}else{showSetupWarning();}
