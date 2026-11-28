@@ -98,7 +98,13 @@ button.danger{background:#8b302b}
 <div class="modal" id="checkoutModal"><div class="panel"><button class="close" onclick="closeModal('checkoutModal')">×</button><h2>إتمام الطلب</h2><form id="orderForm">
 <div class="row"><div><label>الاسم</label><input required name="name" placeholder="اسمك الكامل"></div><div><label>رقم الهاتف</label><input required name="phone" type="tel" placeholder="09xxxxxxxx"></div></div>
 <label>عنوان التوصيل والمدينة</label><textarea required name="address" rows="2" placeholder="المدينة، الحي، أقرب علامة"></textarea>
-<label>طريقة الدفع</label><select name="payment"><option>تحويل عبر بنكك (Bankak)</option></select>
+<label>طريقة الدفع</label>
+<select name="payment">
+  <option>تحويل عبر بنكك (Bankak)</option>
+</select>
+<label>صورة إيصال التحويل</label>
+<input type="file" name="receipt" accept="image/jpeg,image/png,image/webp" required>
+<p class="small">ارفع صورة واضحة لإيصال التحويل.</p>
 <div class="note"><b>بيانات التحويل عبر بنكك</b><br>سيتم إضافة اسم صاحب الحساب ورقم الحساب هنا بعد تأكيد بيانات الدفع. لا تحوّل أي مبلغ قبل ظهور بيانات الحساب الرسمية والتأكد منها.</div>
 <p class="small">بعد إرسال الطلب، سيتم التواصل معك لتأكيد تفاصيل الدفع. لا تحوّل قبل استلام بيانات الدفع الرسمية والتأكد منها.</p>
 <button type="submit" style="width:100%">إرسال الطلب التجريبي</button>
