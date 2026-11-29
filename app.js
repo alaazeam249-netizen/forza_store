@@ -173,3 +173,4 @@ async function loadAdminProducts() {
   renderAdmin();
   await loadOrders();
 }
+loadProducts();
