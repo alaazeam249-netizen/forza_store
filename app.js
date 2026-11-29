@@ -155,3 +155,21 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
 async function loadOrders(){if(!db)return;const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false}).limit(50);if(error){document.getElementById('adminOrders').textContent='تعذر عرض الطلبات. تأكد من صلاحيات المدير.';return;}document.getElementById('adminOrders').innerHTML=(data||[]).map(o=>`<div class="admin-item"><div class="admin-item-info"><b>${escapeHtml(o.customer_name)}</b><br>${escapeHtml(o.phone)} · ${money(o.total)}<br><span>${escapeHtml(o.address)}</span><br><small>${escapeHtml(o.status)}</small></div><button class="secondary" onclick="setOrderStatus('${o.id}','confirmed')">تأكيد</button><button class="danger" onclick="setOrderStatus('${o.id}','cancelled')">إلغاء</button></div>`).join('')||'لا توجد طلبات بعد.';}
 async function setOrderStatus(id,status){const {error}=await db.from('orders').update({status}).eq('id',id);if(error){alert('تعذر تحديث حالة الطلب.');return;}loadOrders();}
 if(db){db.auth.onAuthStateChange(()=>checkAdmin());}else{showSetupWarning();}
+async function loadAdminProducts() {
+  if (!db) return;
+
+  const { data, error } = await db
+    .from('products')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    document.getElementById('adminProducts').textContent = 'تعذر تحميل المنتجات.';
+    console.error(error);
+    return;
+  }
+
+  products = data || [];
+  renderAdmin();
+  await loadOrders();
+}
